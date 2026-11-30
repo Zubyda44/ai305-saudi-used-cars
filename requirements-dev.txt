@@ -1,0 +1,14 @@
+# Development requirements (exploration, training, notebooks).
+# Install with:  pip install -r requirements-dev.txt
+# Versions are pinned so every team member gets identical results.
+# The smaller deployment requirements.txt is created in Task 4.
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+kagglehub==1.0.3
+joblib==1.6.0
+flask==3.1.3
+imbalanced-learn==0.14.2
+jupyter==1.1.1

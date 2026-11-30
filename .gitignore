@@ -1,0 +1,29 @@
+# --- Python virtual environment (each member creates their own) ---
+.venv/
+venv/
+
+# --- Python cache files ---
+__pycache__/
+*.pyc
+
+# --- Jupyter autosave folders ---
+.ipynb_checkpoints/
+
+# --- Data files ---
+# Raw data is downloaded from Kaggle with src/load_data.py, and processed data
+# is regenerated with src/clean_split.py, so we don't commit the CSVs.
+data/raw/*.csv
+data/processed/*.csv
+
+# --- Secrets: never commit Kaggle credentials ---
+kaggle.json
+access_token
+.kaggle/
+*.token
+.env
+
+# --- OS / editor clutter ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

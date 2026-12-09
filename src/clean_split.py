@@ -7,7 +7,8 @@ Every member runs this so that we all use exactly the same train and test data.
 What it does:
   1. Load the raw CSV from data/raw/
   2. Light, "safe" cleaning only (whitespace, data types, useless columns)
-  3. Drop exact duplicate listings
+  3. Drop duplicate listings: exact duplicates, and rows that are identical
+     in every column except the ad Link (the same car posted twice)
   4. Split into train (80%) and test (20%) with a fixed random_state
   5. Save data/processed/train.csv and data/processed/test.csv
   6. Print a short summary
@@ -67,14 +68,30 @@ def main():
     df = df.drop_duplicates()
     print("Exact duplicate rows dropped:", rows_before - len(df))
 
-    # 2c. Drop columns that are not useful features.
+    # 2c. Drop rows that are duplicates on all columns EXCEPT Link, keeping
+    #     the first occurrence.
+    #     WHY: these listings describe exactly the same car (same make, model,
+    #     year, mileage, color, region, price, ...) and only have a different
+    #     ad URL, so they are almost certainly the same car posted twice.
+    #     If we kept both, the random split could put one copy in train and
+    #     the other in test. The model would then be tested on a car it has
+    #     already seen, which makes the test score too optimistic (leakage).
+    #     Removing them BEFORE the split guarantees no test row is a copy of
+    #     a training row.
+    columns_except_link = [col for col in df.columns if col != "Link"]
+    rows_before = len(df)
+    df = df.drop_duplicates(subset=columns_except_link, keep="first")
+    print("Duplicate rows (same in every column except Link) dropped:",
+          rows_before - len(df))
+
+    # 2d. Drop columns that are not useful features.
     #     WHY: 'Link' is just the ad's URL, a unique ID with no predictive meaning.
     #     'Condition' has the same value ("Used") in every row, so it cannot
     #     help any model.
     print("Values in 'Condition':", df["Condition"].unique().tolist())
     df = df.drop(columns=["Link", "Condition"])
 
-    # 2d. Fix the type of 'Price'.
+    # 2e. Fix the type of 'Price'.
     #     WHY: in the raw file, Price is text because sellers who did not give
     #     a price have the word "Negotiable" instead of a number. We convert it
     #     to a number and use 0 for those rows ("no price given"). This is the
@@ -83,17 +100,13 @@ def main():
     df["Price"] = df["Price"].replace("Negotiable", "0")
     df["Price"] = pd.to_numeric(df["Price"])   # fails loudly if other text exists
 
-    # 2e. Check the remaining types. Year and Mileage should be integers,
+    # 2f. Check the remaining types. Year and Mileage should be integers,
     #     Engine_Size a float (it has missing values) and Negotiable a boolean.
     print("\nColumn data types after cleaning:")
     print(df.dtypes.to_string())
 
-    # Information only: rows that are identical in all remaining columns.
-    # They have different Links, so they may be different cars (e.g. a dealer
-    # selling two identical cars) or the same car posted twice. We keep them
-    # for now and discuss them in Task 1.
-    print("\nRows identical in all features (different Link), kept:",
-          df.duplicated().sum())
+    # Sanity check: after step 2c no two rows may be identical.
+    print("\nIdentical rows remaining:", df.duplicated().sum())
 
     # ------------------------------------------------------------------
     # 3. Train/test split, BEFORE any preprocessing is fitted
@@ -125,6 +138,11 @@ def main():
           ((df["Price"] == 0) & (df["Negotiable"])).sum())
     print("  in train:", (train_df["Price"] == 0).sum(),
           "| in test:", (test_df["Price"] == 0).sum())
+
+    # Leakage check: test rows that are identical (in every column) to a
+    # training row. Because of step 2c this must be 0.
+    overlap = test_df.merge(train_df.drop_duplicates(), how="inner")
+    print("\nTest rows identical to a training row:", len(overlap))
     print("\nSaved: data/processed/train.csv and data/processed/test.csv")
 
 

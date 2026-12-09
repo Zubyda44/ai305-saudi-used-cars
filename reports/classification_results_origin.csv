@@ -1,0 +1,7 @@
+Model,Accuracy,Precision (macro),Recall (macro),F1 (macro),F1 Gulf Arabic,F1 Other,F1 Saudi,CV F1 (macro)
+Majority baseline,0.734,0.245,0.333,0.282,0.0,0.0,0.847,
+Random Forest,0.751,0.606,0.59,0.597,0.438,0.505,0.847,0.554
+SVM,0.681,0.529,0.568,0.544,0.422,0.413,0.796,0.517
+MLP,0.679,0.518,0.544,0.528,0.389,0.4,0.796,0.513
+Logistic Regression,0.582,0.507,0.611,0.512,0.414,0.435,0.687,0.472
+Decision Tree,0.611,0.46,0.495,0.47,0.312,0.359,0.74,0.468

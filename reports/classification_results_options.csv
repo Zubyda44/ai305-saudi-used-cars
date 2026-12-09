@@ -1,0 +1,7 @@
+Model,Accuracy,Precision (macro),Recall (macro),F1 (macro),F1 Full,F1 Semi Full,F1 Standard,CV F1 (macro)
+Majority baseline,0.401,0.134,0.333,0.191,0.572,0.0,0.0,
+Random Forest,0.601,0.585,0.587,0.585,0.682,0.441,0.633,0.565
+SVM,0.588,0.576,0.577,0.576,0.67,0.447,0.612,0.551
+MLP,0.581,0.563,0.566,0.563,0.669,0.411,0.609,0.544
+Logistic Regression,0.557,0.546,0.547,0.546,0.64,0.414,0.584,0.538
+Decision Tree,0.509,0.511,0.5,0.503,0.61,0.388,0.51,0.497

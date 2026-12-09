@@ -1,0 +1,17 @@
+# Packages needed to RUN the Flask API (Task 4), used by the Dockerfile.
+# For training and notebooks use requirements-dev.txt instead.
+#
+# scikit-learn MUST be exactly the version the models were trained with
+# (1.9.1), otherwise the .joblib files may fail to load or behave
+# differently. numpy, scipy and joblib are pinned to the training versions
+# for the same reason (the saved models contain their objects).
+# imbalanced-learn is NOT needed: the saved models are plain scikit-learn
+# pipelines (the oversampling pipeline was only used for the MLP, which was
+# not selected).
+flask==3.1.3
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+gunicorn==27.0.1

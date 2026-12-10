@@ -125,6 +125,17 @@ def validate(payload, features, nullable, categories):
     return X, warnings
 
 
+@app.after_request
+def allow_browser_demo(response):
+    """CORS headers, so the live-demo form in our presentation (an HTML file
+    opened directly in the browser) is allowed to call the API and read the
+    answer. The API is public and read-only, so allowing any origin is fine."""
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
+
+
 @app.errorhandler(InputError)
 def handle_input_error(error):
     log.warning("400 Bad Request on %s: %s", request.path, error)

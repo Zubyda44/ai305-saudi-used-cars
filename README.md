@@ -10,10 +10,10 @@ We use the *Saudi Arabia Used Cars* dataset (Kaggle: `turkibintalib/saudi-arabia
 
 | Name | Student ID |
 |------|------------|
-| _Member 1_ | _ID_ |
-| _Member 2_ | _ID_ |
-| _Member 3_ | _ID_ |
-| _Member 4_ | _ID_ |
+| Zwabida Khairy | 4412341 |
+| Zean Adnan Abuouf | 4510093 |
+| Shahad Ghazi Alrawi | 252610760 |
+| Reema Mostafa | 4313345 |
 
 ## Tasks
 
@@ -32,7 +32,8 @@ notebooks/         Jupyter notebooks for exploration and experiments
 src/               Python scripts (data loading, cleaning, training)
 models/            final saved models (.joblib)
 app/               Flask API (Task 4): app.py and test_requests.ps1
-reports/            result tables (CSV); reports/figures/ plots used in the report
+reports/            final report (AI305_Final_Report.docx), result tables (CSV);
+                   reports/figures/ plots and screenshots used in the report
 Dockerfile         Docker image for the API
 requirements.txt   packages for the API only (requirements-dev.txt = training)
 ```

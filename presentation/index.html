@@ -207,8 +207,8 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <section class="slide" data-id="1">
   <div class="num">1 / 10</div>
   <div style="text-align:center;margin-top:40px">
-    <div class="plate"><div class="strip">KSA<small>السعودية</small></div><div class="t">Machine learning in the Saudi used-car market</div></div>
-    <div class="ar" style="margin-top:22px;font-size:38px">تعلّم الآلة في سوق السيارات المستعملة في السعودية</div>
+    <div class="plate"><div class="strip">KSA</div><div class="t">Machine learning in the Saudi used-car market</div></div>
+    
     <div style="font-size:30px;margin-top:26px;color:var(--muted)">AI305 – Introduction to Machine Learning · Fall 2026 · Lab LB04 · Instructor: Zainab Abdulhadi</div>
     <div class="chips" style="justify-content:center;margin-top:28px">
       <span class="chip">Zwabida Khairy</span><span class="chip">Zean Adnan Abuouf</span>
@@ -224,7 +224,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 2 PROBLEM & DATA =============================== -->
 <section class="slide" data-id="2">
   <div class="num">2 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>02</small></div><div class="t">Problem and data</div></div><div class="ar">المشكلة والبيانات</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>02</small></div><div class="t">Problem and data</div></div></div>
   <div class="row">
     <div class="col" style="flex:1.05">
       <h3>Goal: predict 3 things from a car listing</h3>
@@ -253,7 +253,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 3 EXPLORATION =============================== -->
 <section class="slide" data-id="3">
   <div class="num">3 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>03</small></div><div class="t">What exploration told us</div></div><div class="ar">ماذا أخبرتنا البيانات؟</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>03</small></div><div class="t">What exploration told us</div></div></div>
   <div class="row" style="margin-bottom:26px">
     <div class="card col"><h3>Price is skewed</h3><div class="mid" data-count="3.56" data-dec="2">3.56</div><div class="lbl">skewness · median <b style="color:var(--text)">57,000</b> vs mean <b style="color:var(--text)">77,681</b> SAR</div></div>
     <div class="card col"><h3>Price = 0</h3><div class="mid"><span data-count="31.97" data-dec="2">31.97</span>%</div><div class="lbl">of listings · 2,091 of 2,092 are “negotiable” → <b style="color:var(--text)">no price given</b></div></div>
@@ -275,7 +275,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 4 DECISIONS =============================== -->
 <section class="slide" data-id="4">
   <div class="num">4 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>04</small></div><div class="t">Our key data decisions</div></div><div class="ar">قرارات البيانات</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>04</small></div><div class="t">Our key data decisions</div></div></div>
   <table class="tbl dec">
     <tr><td>Remove 20 exact + 49 same-car duplicates <u>before</u> the split</td><td>→</td><td>a car in both train and test = leakage (was 19 test copies, now <b class="hi">0</b>)</td></tr>
     <tr><td>80/20 split first (random_state = 42); all preprocessing inside pipelines</td><td>→</td><td>fitted on training data only</td></tr>
@@ -289,7 +289,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 5 REGRESSION =============================== -->
 <section class="slide" data-id="5">
   <div class="num">5 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>05</small></div><div class="t">Price prediction: results</div></div><div class="ar">نتائج التنبؤ بالسعر</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>05</small></div><div class="t">Price prediction: results</div></div></div>
   <div class="lbl" style="margin:-8px 0 26px">Test set: 1,122 cars · errors in SAR · R² gauge</div>
   <div class="row" style="gap:20px">
       <div class="card gauge-card win">
@@ -351,7 +351,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 6 TUNING & ERRORS =============================== -->
 <section class="slide" data-id="6">
   <div class="num">6 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>06</small></div><div class="t">Tuning and where it fails</div></div><div class="ar">الضبط وتحليل الأخطاء</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>06</small></div><div class="t">Tuning and where it fails</div></div></div>
   <h3>SVR: cross-validation MAE for C (ε = 0.05)</h3>
   <div class="row" style="margin:14px 0 30px">
     <div class="card col" style="text-align:center"><div class="lbl">C = 0.1</div><div class="mid" style="color:var(--red)" data-count="18960">18,960</div><div class="lbl">underfit: too smooth</div></div>
@@ -369,7 +369,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 7 OPTIONS =============================== -->
 <section class="slide" data-id="7">
   <div class="num">7 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>07</small></div><div class="t">Classification: Options</div></div><div class="ar">التصنيف: مستوى التجهيزات</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>07</small></div><div class="t">Classification: Options</div></div></div>
   <div class="chips" style="margin-bottom:26px">
     <span class="chip t">class_weight = "balanced" (LR, Tree, Forest, SVM)</span>
     <span class="chip t">RandomOverSampler for the MLP · training folds only</span>
@@ -394,7 +394,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 8 ORIGIN =============================== -->
 <section class="slide" data-id="8">
   <div class="num">8 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>08</small></div><div class="t">Origin: the accuracy trap</div></div><div class="ar">فخ الدقة</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>08</small></div><div class="t">Origin: the accuracy trap</div></div></div>
   <div class="row">
     <div class="card col" style="text-align:center"><h3>Always guess “Saudi”</h3>
       <div class="row" style="justify-content:center;gap:60px;margin-top:10px">
@@ -416,7 +416,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 9 DEPLOYMENT =============================== -->
 <section class="slide" data-id="9">
   <div class="num">9 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>09</small></div><div class="t">Deployment: Flask API in Docker</div></div><div class="ar">النشر</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>09</small></div><div class="t">Deployment: Flask API in Docker</div></div></div>
   <div class="row">
     <div class="col" style="flex:.95">
       <svg class="arch" viewBox="0 0 820 400" style="width:100%">
@@ -470,7 +470,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== 10 CONCLUSION =============================== -->
 <section class="slide" data-id="10">
   <div class="num">10 / 10</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>10</small></div><div class="t">Conclusions and limitations</div></div><div class="ar">الخلاصة</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>10</small></div><div class="t">Conclusions and limitations</div></div></div>
   <div class="row">
     <div class="col"><h3>What we achieved</h3><ul class="clean y">
       <li>Price: SVR, <b class="hi">MAE 15,062 SAR</b>, R² 0.745</li>
@@ -482,8 +482,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
       <li>Rare luxury cars; prices outside the training range</li>
       <li>One train/test split, small grids</li></ul></div>
   </div>
-  <div style="text-align:center;margin-top:10px"><span class="big" style="font-size:84px">Questions?</span>
-    <span class="big" style="font-size:84px;color:var(--sand);margin-left:40px;direction:rtl">أسئلة؟</span></div>
+  <div style="text-align:center;margin-top:10px"><span class="big" style="font-size:84px">Questions?</span></div>
   <svg style="position:absolute;left:0;right:0;bottom:96px;width:1920px;height:300px" viewBox="0 0 1920 300" preserveAspectRatio="none">
     <polygon points="700,300 1220,300 975,0 945,0" fill="#1a2238"/>
     <line x1="960" y1="300" x2="960" y2="0" stroke="#ffd54a" stroke-width="6" stroke-dasharray="26 22" opacity=".8"/>
@@ -494,7 +493,7 @@ body.final{overflow:visible;height:auto;background:var(--night)}
 <!-- =============================== APPENDIX =============================== -->
 <section class="slide" data-id="A">
   <div class="num">Appendix</div>
-  <div class="head"><div class="plate"><div class="strip">KSA<small>A</small></div><div class="t">Appendix (Q&amp;A backup)</div></div><div class="ar">ملحق</div></div>
+  <div class="head"><div class="plate"><div class="strip">KSA<small>A</small></div><div class="t">Appendix (Q&amp;A backup)</div></div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 30px" class="no-nav">
     <a class="alink" href="#A1"><b>A1</b> Regression: full table</a>
     <a class="alink" href="#A2"><b>A2</b> SVR grid + all hyperparameter grids</a>

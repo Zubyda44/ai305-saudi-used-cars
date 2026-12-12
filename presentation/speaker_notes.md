@@ -60,6 +60,7 @@ If the container does not exist yet, run `docker run -d --name car-api -p 5000:5
 - Errors: 14 of the 15 worst predictions were **too low**, mostly rare luxury cars with few training examples.
 - A Mercedes G at 1,150,000 SAR is above every training price (max 850,000); the model predicted 405,970. Models cannot extrapolate beyond what they saw.
 - Best between 30k and 200k SAR (median error 9–10 %). Hand over to Shahad.
+- Possible question: "How can we fix the luxury car errors?" Answer: collect more luxury car data, or train a separate model for high prices.
 
 ## Slide 7: Classification: Options (Shahad, ~1 min)
 - The classes are not balanced, so: `class_weight = "balanced"` for LR, Tree, Forest and SVM; **RandomOverSampler** for the MLP (it has no class weights), applied only inside the training folds.

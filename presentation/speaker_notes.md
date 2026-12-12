@@ -51,6 +51,7 @@ If the container does not exist yet, run `docker run -d --name car-api -p 5000:5
 - Five models, each tuned with 5-fold GridSearchCV (scoring = MAE), and tested once on **1,122** test cars.
 - **SVR wins:** MAE **15,062 SAR**, R² 0.745. It was also the best in cross-validation (13,811), so the choice is not luck on one test set.
 - MLP is close (its R² 0.749 is even a bit higher, but its MAE is about 1,000 SAR worse). We chose by MAE, the metric we set before testing.
+- Why MAE and not R²: MAE is in SAR, so it is easy to understand, and it was our scoring metric in GridSearchCV.
 - Decision Tree **overfits**: train MAE 3,243 vs. test 24,384. Linear regression underfits (17,200 → 18,621).
 
 ## Slide 6: Tuning and where it fails (Reema, ~1 min)

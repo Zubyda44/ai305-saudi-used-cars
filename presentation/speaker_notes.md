@@ -1,7 +1,7 @@
 # AI305 final presentation: speaker notes
 
 **Format:** 10 minutes of talk (10 slides, about 1 minute each), then 10 minutes of questions.
-**File:** open `presentation/index.html` in Edge or Chrome. Press **F** for fullscreen. Use **← / →**, space or a click to move. Press **A** to jump to the appendix and **A** again to come back.
+**File:** open `presentation/AI305_Presentation.html` in Edge or Chrome. Press **F** for fullscreen. Use **← / →**, space or a click to move. Press **A** to jump to the appendix and **A** again to come back.
 
 **Before the talk (live demo on slide 9):** start Docker Desktop, then run:
 

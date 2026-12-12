@@ -54,6 +54,7 @@ If the container does not exist yet, run `docker run -d --name car-api -p 5000:5
 - MLP is close (its R² 0.749 is even a bit higher, but its MAE is about 1,000 SAR worse). We chose by MAE, the metric we set before testing.
 - Why MAE and not R²: MAE is in SAR, so it is easy to understand, and it was our scoring metric in GridSearchCV.
 - Decision Tree **overfits**: train MAE 3,243 vs. test 24,384. Linear regression underfits (17,200 → 18,621).
+- Possible question: "Why not use the Decision Tree?"  it memorized the training data, so its test error was much higher.
 
 ## Slide 6: Tuning and where it fails (Reema, ~1 min)
 - The C parameter controls how closely SVR fits the data. **C = 0.1** underfits (18,960), **C = 1** is the sweet spot (13,811), **C = 10** starts to overfit (14,629). We extended the grid one step past the edges to check that the best value was not at the border.

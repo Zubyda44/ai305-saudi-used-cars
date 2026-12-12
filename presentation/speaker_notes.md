@@ -50,6 +50,7 @@ If the container does not exist yet, run `docker run -d --name car-api -p 5000:5
 ## Slide 5: Price prediction results (Reema, ~1 min)
 - Five models, each tuned with 5-fold GridSearchCV (scoring = MAE), and tested once on **1,122** test cars.
 - **SVR wins:** MAE **15,062 SAR**, R² 0.745. It was also the best in cross-validation (13,811), so the choice is not luck on one test set.
+- - In simple words: on average, our price guess is about 15,000 SAR away from the real price.
 - MLP is close (its R² 0.749 is even a bit higher, but its MAE is about 1,000 SAR worse). We chose by MAE, the metric we set before testing.
 - Why MAE and not R²: MAE is in SAR, so it is easy to understand, and it was our scoring metric in GridSearchCV.
 - Decision Tree **overfits**: train MAE 3,243 vs. test 24,384. Linear regression underfits (17,200 → 18,621).

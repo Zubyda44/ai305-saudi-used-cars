@@ -65,17 +65,16 @@ If the container does not exist yet, run `docker run -d --name car-api -p 5000:5
 - Possible question: "How can we fix the luxury car errors?" Answer: collect more luxury car data, or train a separate model for high prices.
 
 ## Slide 7: Classification: Options (Shahad, ~1 min)
-- The classes are not balanced, so: `class_weight = "balanced"` for LR, Tree, Forest and SVM; **RandomOverSampler** for the MLP (it has no class weights), applied only inside the training folds.
-- Models were chosen by **macro F1** (every class counts equally), with stratified 5-fold CV.
+- The classes are imbalanced, so we used `class_weight = "balanced"` for LR, Tree, Forest and SVM, and **RandomOverSampler** for the MLP. Oversampling was applied only inside the training folds to prevent data leakage.
+- Models were selected using **macro F1** with stratified 5-fold CV, because macro F1 gives equal importance to every class regardless of its size.
 - **Random Forest:** accuracy **0.601** vs 0.401 for always guessing "Full"; macro F1 **0.585** vs 0.191.
-- **Semi Full** is the hardest class: only 41.7 % recognised. It sits in the middle, and the seller decides what "Full" means, so the labels are noisy.
+- **Semi Full** is the hardest class: only 41.7 % correctly recognised. This may be due to overlapping equipment features and inconsistent seller descriptions.
 
 ## Slide 8: Origin: the accuracy trap (Shahad, ~1 min)
-- Always guessing "Saudi" already gives **73.4 % accuracy**, yet it never finds an imported car (macro F1 **0.28**).
-- Random Forest: 75.1 % accuracy and macro F1 **0.60**; it finds about half of the imported cars.
-- Lesson: with imbalanced classes, accuracy alone is misleading, so we use macro F1 and per-class scores.
-- Random Forest is best for both targets: it combines features (model × price × equipment), and averaging 300 trees reduces noise. It is best on both test and CV. Hand over to Zwabida.
-
+- Always guessing "Saudi" gives **73.4 % accuracy**, but fails to identify imported cars (macro F1 **0.28**).
+- **Random Forest:** 75.1 % accuracy and macro F1 **0.60**; it correctly identifies about half of the imported cars.
+- Accuracy improved by only 1.7 percentage points, but macro F1 improved substantially. This shows why accuracy alone is misleading for imbalanced classes.
+- Random Forest is best for both targets on test and CV. It captures nonlinear relationships between features, while combining 300 trees helps reduce variance and overfitting. Hand over to Zwabida.
 ## Slide 9: Deployment (Zwabida, ~1.5 min including the demo)
 - The best pipelines (SVR for price, Random Forest for Options) are saved with joblib and served by a **Flask API** (gunicorn, 2 workers) inside a **Docker** container (python:3.13-slim, non-root user).
 - Two routes: `POST /predict_price` and `POST /predict_options`, plus `GET /health`. Bad input (a missing field, a wrong type, a negative number) returns **HTTP 400** with a clear message.
